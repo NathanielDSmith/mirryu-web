@@ -1,6 +1,6 @@
 from fastapi import APIRouter, Depends, HTTPException
 from sqlalchemy.orm import Session
-from pydantic import BaseModel
+from pydantic import BaseModel, ConfigDict
 from typing import Optional
 from ..db import get_db
 from ..models import Profile, User
@@ -17,11 +17,9 @@ class ProfileIn(BaseModel):
 
 
 class ProfileOut(ProfileIn):
+    model_config = ConfigDict(from_attributes=True)
     id: int
     user_id: int
-
-    class Config:
-        from_attributes = True
 
 
 @router.get("/", response_model=ProfileOut)
