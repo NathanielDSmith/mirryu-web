@@ -1,6 +1,6 @@
 from fastapi import APIRouter, Depends, HTTPException, status
 from sqlalchemy.orm import Session
-from pydantic import BaseModel
+from pydantic import BaseModel, ConfigDict
 from typing import Optional
 from datetime import date
 from ..db import get_db
@@ -19,11 +19,9 @@ class CertIn(BaseModel):
 
 
 class CertOut(CertIn):
+    model_config = ConfigDict(from_attributes=True)
     id: int
     is_active: bool
-
-    class Config:
-        from_attributes = True
 
 
 @router.get("/", response_model=list[CertOut])

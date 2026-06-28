@@ -4,6 +4,7 @@ sqlalchemy
 psycopg2-binary
 alembic
 python-dotenv
-passlib[bcrypt]
+bcrypt
 python-jose[cryptography]
 python-multipart
+pydantic[email]
